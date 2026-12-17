@@ -1,0 +1,130 @@
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #1f2937;
+}
+
+.logo {
+  margin-right: auto;
+  font-weight: bold;
+  color: #fff;
+}
+
+.lien {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.lien:hover {
+  color: #fff;
+}
+
+.lien.actif {
+  background: #2563eb;
+  color: #fff;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.carte h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.recherche,
+.formulaire input,
+.formulaire textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton.secondaire {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.bouton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.commentaire {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #2563eb;
+  background: #fff;
+}
+
+.commentaire p {
+  margin: 0.25rem 0 0;
+}
+
+.chargement {
+  color: #6b7280;
+}
+
+.erreur {
+  color: #b91c1c;
+}
+
+.succes {
+  color: #15803d;
+}
+
+.page-404 {
+  text-align: center;
+}
+
+.page-404 h1 {
+  font-size: 4rem;
+  margin-bottom: 0;
+}
