@@ -12,6 +12,16 @@ Les données viennent de l'API de test [JSONPlaceholder](https://jsonplaceholder
 - Création d'un article (requête POST simulée par l'API), puis redirection vers la liste
 - Messages « Chargement... » et messages d'erreur ; page 404
 
+## Captures d'écran
+
+| Accueil | Articles (recherche « dolor ») |
+|---|---|
+| ![Accueil](docs/captures/01-accueil.png) | ![Articles](docs/captures/02-articles.png) |
+| **Détail d'un article** | **Favoris** |
+| ![Détail](docs/captures/03-detail.png) | ![Favoris](docs/captures/04-favoris.png) |
+| **Nouvel article** | |
+| ![Nouvel article](docs/captures/05-nouveau.png) | |
+
 ## Installation et lancement
 
 ```bash
