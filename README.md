@@ -1,16 +1,41 @@
-# React + Vite
+# MiniBlog Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-projet React JS : parcourir des articles de blog, lire leurs commentaires, consulter le profil des auteurs, gérer des favoris et publier un article.
+Les données viennent de l'API de test [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Liste des 100 articles avec recherche par titre en temps réel (sans nouvel appel API)
+- Détail d'un article : contenu, lien vers l'auteur, commentaires, bouton favori, bouton retour
+- Liste des 10 auteurs et profil de chaque auteur avec ses articles
+- Favoris partagés entre les pages (Context) et conservés après rechargement (localStorage)
+- Création d'un article (requête POST simulée par l'API), puis redirection vers la liste
+- Messages « Chargement... » et messages d'erreur ; page 404
 
-## React Compiler
+## Installation et lancement
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Routes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Route | Page | Contenu |
+|---|---|---|
+| `/` | Home | Présentation et liens |
+| `/articles` | PostsList | Liste et recherche |
+| `/articles/:id` | PostDetail | Article, auteur, commentaires, favori |
+| `/auteurs` | UsersList | Cartes des auteurs |
+| `/auteurs/:id` | UserProfile | Profil et articles de l'auteur |
+| `/nouveau` | NewPost | Formulaire de création (POST) |
+| `/favoris` | Favorites | Articles favoris |
+| `*` | NotFound | Page 404 |
+
+## Notions utilisées
+
+useState, useEffect, useContext, hook personnalisé useFetch, useMemo, useParams, useNavigate, Link, NavLink.
+
+## Remarque
+
+JSONPlaceholder simule la création : la réponse du POST contient `id: 101`, mais l'article n'apparaît pas dans `GET /posts`.
