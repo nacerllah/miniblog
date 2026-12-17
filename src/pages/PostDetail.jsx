@@ -1,3 +1,35 @@
+import { useParams, useNavigate, Link } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
+import { API_URL } from "../api";
+import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
+
 export default function PostDetail() {
-  return <h1>Détail de l'article</h1>;
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { data: post, loading, error } = useFetch(`${API_URL}/posts/${id}`);
+  const { data: comments, loading: chargementCommentaires } = useFetch(`${API_URL}/posts/${id}/comments`);
+
+  if (loading) return <Loader />;
+  if (error) return <ErrorMessage message={error} />;
+
+  return (
+    <article>
+      <button className="bouton secondaire" onClick={() => navigate(-1)}>← Retour</button>
+      <h1>{post.title}</h1>
+      <p>{post.body}</p>
+      <p>
+        <Link to={"/auteurs/" + post.userId}>Voir l'auteur</Link>
+      </p>
+
+      <h2>Commentaires ({comments?.length ?? 0})</h2>
+      {chargementCommentaires && <Loader texte="Chargement des commentaires..." />}
+      {comments?.map((c) => (
+        <div key={c.id} className="commentaire">
+          <strong>{c.email}</strong>
+          <p>{c.body}</p>
+        </div>
+      ))}
+    </article>
+  );
 }
